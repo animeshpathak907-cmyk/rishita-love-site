@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Rishita ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+text-align:center;
+
+background:linear-gradient(-45deg,#ff9a9e,#fecfef,#e0c3fc,#fbc2eb);
+background-size:400% 400%;
+animation:bgMove 10s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* falling hearts */
+.fall{
+position:absolute;
+top:-40px;
+font-size:22px;
+animation:drop linear infinite;
+}
+@keyframes drop{
+to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* burst animation */
+.burst{
+position:absolute;
+font-size:20px;
+animation:pop .8s forwards;
+}
+@keyframes pop{
+to{transform:translateY(-80px);opacity:0}
+}
+
+/* card */
+.page{
+display:none;
+padding:45px;
+width:85%;
+max-width:520px;
+border-radius:25px;
+background:rgba(255,255,255,0.9);
+box-shadow:0 0 40px rgba(0,0,0,0.2);
+
+color:black;
+font-size:20px;
+font-weight:600;
+
+animation:fade .5s;
+}
+
+.active{display:block;}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;}
+}
+
+button{
+margin-top:25px;
+padding:12px 28px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:17px;
+}
+
+.yes{background:#ff4b6e;color:white;}
+.no{background:#333;color:white;}
+
+.redBg{
+background:linear-gradient(45deg,#ff1744,#ff4b6e,#ff1744);
+color:black;
+}
+
+.heart{
+font-size:60px;
+animation:beat 1s infinite alternate;
+}
+
+@keyframes beat{
+from{transform:scale(1);}
+to{transform:scale(1.2);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<!-- 1 -->
+<div class="page active" id="p1">
+<h1>Happy Valentine's Day 💜</h1>
+<h2>Rishita ❤️</h2>
+<button onclick="next(2)">Next</button>
+</div>
+
+<!-- 2 -->
+<div class="page" id="p2">
+<p>
+In this noisy world 💕<br>
+you are my calm 💜<br>
+my comfort ❤️<br>
+my favorite place 😘
+</p>
+<button onclick="next(3)">Next</button>
+</div>
+
+<!-- 3 -->
+<div class="page" id="p3">
+<h1>I Love You Rishita ❤️</h1>
+<button onclick="next(4)">Next</button>
+</div>
+
+<!-- 4 -->
+<div class="page" id="p4">
+<p>
+Even when you tease me 😅<br>
+Even when you call me stranger 💔<br><br>
+I still choose you… always ❤️
+</p>
+<button onclick="next(5)">Next</button>
+</div>
+
+<!-- 5 proposal -->
+<div class="page" id="p5">
+<h2 id="questionText">Will you be my Valentine? 💕</h2>
+<button class="yes" onclick="yesClick()">Yes</button>
+<button class="no" onclick="noClick()">No</button>
+</div>
+
+<!-- YES result -->
+<div class="page" id="p6">
+<h2>I love you too ♥️</h2>
+<button onclick="next(8)">Next ➜</button>
+</div>
+
+<!-- NO result -->
+<div class="page" id="p7">
+<h2>If you say No… I still like you ♥️</h2>
+<button onclick="next(8)">Next ➜</button>
+</div>
+
+<!-- Akta kotha bolbo -->
+<div class="page" id="p8">
+<h1>Akta kotha bolbo… 💭</h1>
+<button onclick="next(9)">Next ➜</button>
+</div>
+
+<!-- Kichu mone korbi -->
+<div class="page" id="p9">
+<h1>Kichu mone korbi naa toh… 🥺❤️</h1>
+<button onclick="next(10)">Next ➜</button>
+</div>
+
+<!-- Amr misti -->
+<div class="page" id="p10">
+<h1>Amr misti khirkodom 😋🍬❤️🫶</h1>
+<button onclick="next(11)">Next ➜</button>
+</div>
+
+<!-- FINAL LETTER -->
+<div class="page redBg" id="p11">
+<div class="heart">❤️</div>
+
+<p>
+I didn’t want to lose you…<br>
+So no matter what happens,<br>
+I always come back to you 💕<br><br>
+
+<b>Amr jonno tui always precious ❤️</b><br><br>
+
+Forever yours,<br>
+Animesh 🫶♥️
+</p>
+</div>
+
+<script>
+
+/* change page */
+function next(num){
+for(let i=0;i<6;i++){
+let b=document.createElement("span");
+b.innerText=["💜","♥️"][Math.floor(Math.random()*2)];
+b.className="burst";
+b.style.left="50%";
+b.style.top="50%";
+document.body.appendChild(b);
+setTimeout(()=>b.remove(),800);
+}
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("p"+num).classList.add("active");
+}
+
+/* falling hearts */
+const hearts=["💜","♥️"];
+for(let i=0;i<30;i++){
+let s=document.createElement("span");
+s.innerText=hearts[Math.floor(Math.random()*2)];
+s.className="fall";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(5+Math.random()*5)+"s";
+document.getElementById("hearts").appendChild(s);
+}
+
+/* YES */
+function yesClick(){
+next(6);
+}
+
+/* NO drama */
+let noCount=0;
+function noClick(){
+const t=document.getElementById("questionText");
+noCount++;
+
+if(noCount==1) t.innerText="Really? 🥺";
+else if(noCount==2) t.innerText="Think once more 💜";
+else if(noCount==3) t.innerText="I’ll be sad 😢";
+else if(noCount==4) t.innerText="Give me one chance ❤️";
+else next(7);
+}
+</script>
+
+</body>
+</html>
